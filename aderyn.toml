@@ -1,0 +1,10 @@
+[project]
+src           = "contracts"
+remappings    = ["@openzeppelin/=node_modules/@openzeppelin/"]
+exclude_paths = ["node_modules", "artifacts", "cache", "frontend", "test"]
+
+[output]
+# format: json | markdown | sarif
+# Run: aderyn . --output aderyn_report.json
+format        = "json"
+path          = "aderyn_report.json"

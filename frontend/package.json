@@ -1,0 +1,25 @@
+{
+  "name": "globalvult-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "audit:aderyn": "aderyn --root .. --output src/data/aderyn_report.json",
+    "audit:mythril": "myth analyze ../contracts/HardenedContract.sol --solc-json mythril_solc.json -o json > src/data/mythril_report.json"
+  },
+  "dependencies": {
+    "ethers": "^6.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.19"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "keccak", "secp256k1"]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "chainId": 1,
+  "createdAt": "2026-04-13T00:00:00Z",
+  "meta": {
+    "name": "GlobalVult Treasury Multisig",
+    "description": "3-of-5 Gnosis Safe – primary treasury and upgrade authority",
+    "txServiceUrl": "https://safe-transaction-mainnet.safe.global",
+    "checksum": ""
+  },
+  "safeAddress": "0xAbCd1234567890AbCd1234567890AbCd12345678",
+  "threshold": 3,
+  "owners": [
+    {
+      "name": "Core Signer 1 – CTO",
+      "address": "0x1111111111111111111111111111111111111111",
+      "keyType": "hardware",
+      "device": "Ledger Nano X"
+    },
+    {
+      "name": "Core Signer 2 – CFO",
+      "address": "0x2222222222222222222222222222222222222222",
+      "keyType": "hardware",
+      "device": "Trezor Model T"
+    },
+    {
+      "name": "Core Signer 3 – Security Lead",
+      "address": "0x3333333333333333333333333333333333333333",
+      "keyType": "hardware",
+      "device": "Ledger Nano X"
+    },
+    {
+      "name": "Backup Signer 4 – Legal",
+      "address": "0x4444444444444444444444444444444444444444",
+      "keyType": "hardware",
+      "device": "GridPlus Lattice1"
+    },
+    {
+      "name": "Backup Signer 5 – Operations",
+      "address": "0x5555555555555555555555555555555555555555",
+      "keyType": "hardware",
+      "device": "Trezor Model One"
+    }
+  ],
+  "modules": [],
+  "guard": "0x0000000000000000000000000000000000000000",
+  "fallbackHandler": "0xf48f2B2d2a534e402487b3ee7C18c33Aec0Fe5e4",
+  "settings": {
+    "nonce": 0,
+    "signingPolicy": "all-hardware-wallets",
+    "timelockHours": 48,
+    "allowedTokens": [
+      "ETH",
+      "USDC",
+      "USDT",
+      "WBTC"
+    ],
+    "dailyTransferLimitUSD": 500000,
+    "requireEIP712": true
+  },
+  "deploymentTx": "0xDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEF",
+  "implementationAddress": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+  "proxyFactoryAddress":   "0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2"
+}

@@ -1,0 +1,59 @@
+# GlobalVult UFW Firewall Configuration
+# Generated: 2026-04-13
+# Policy: Deny all inbound by default; whitelist only required services.
+# Apply with: sudo ufw --force reset && sudo ufw enable && <apply rules below>
+
+# ── Default Policies ──────────────────────────────────────────────────────────
+ufw default deny incoming
+ufw default allow outgoing
+ufw default deny routed
+
+# ── Loopback ─────────────────────────────────────────────────────────────────
+ufw allow in  on lo
+ufw deny  in  from any to 127.0.0.0/8
+
+# ── SSH (restrict to management CIDR only) ────────────────────────────────────
+# Replace 203.0.113.0/28 with your actual management IP block.
+ufw allow from 203.0.113.0/28 to any port 22 proto tcp comment "SSH management"
+
+# ── HTTPS (public web) ────────────────────────────────────────────────────────
+ufw allow 443/tcp  comment "HTTPS"
+ufw allow 80/tcp   comment "HTTP → redirect to HTTPS"
+
+# ── Ethereum / RPC Node (internal only) ───────────────────────────────────────
+# Restrict JSON-RPC to internal subnet; never expose port 8545 publicly.
+ufw allow from 10.0.0.0/8 to any port 8545 proto tcp comment "ETH RPC internal"
+ufw allow from 10.0.0.0/8 to any port 8546 proto tcp comment "ETH WS  internal"
+
+# ── P2P peering (Geth/Besu discovery) ────────────────────────────────────────
+ufw allow 30303/tcp comment "ETH P2P TCP"
+ufw allow 30303/udp comment "ETH P2P UDP"
+
+# ── Prometheus / Grafana (monitoring – internal) ──────────────────────────────
+ufw allow from 10.0.0.0/8 to any port 9090 proto tcp comment "Prometheus internal"
+ufw allow from 10.0.0.0/8 to any port 3000 proto tcp comment "Grafana internal"
+
+# ── PostgreSQL (database – internal only) ─────────────────────────────────────
+ufw allow from 10.0.0.0/8 to any port 5432 proto tcp comment "PostgreSQL internal"
+
+# ── ICMP (ping) – limited to management range ─────────────────────────────────
+ufw allow from 203.0.113.0/28 proto icmp comment "ICMP management"
+
+# ── Rate-limit repeated SSH connection attempts ───────────────────────────────
+ufw limit ssh comment "Brute-force protection"
+
+# ── Explicit denies for common attack surfaces ────────────────────────────────
+ufw deny 23/tcp   comment "Block Telnet"
+ufw deny 6379/tcp comment "Block Redis public"
+ufw deny 27017/tcp comment "Block MongoDB public"
+ufw deny 2375/tcp comment "Block Docker daemon public"
+ufw deny 2376/tcp comment "Block Docker TLS public"
+
+# ── Enable logging ────────────────────────────────────────────────────────────
+ufw logging medium
+
+# ── Reload ────────────────────────────────────────────────────────────────────
+ufw reload
+
+# Status check (run after applying):
+# sudo ufw status verbose
