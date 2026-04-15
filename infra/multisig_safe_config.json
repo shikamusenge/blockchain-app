@@ -1,45 +1,42 @@
 {
   "version": "1.0",
-  "chainId": 1,
-  "createdAt": "2026-04-13T00:00:00Z",
+  "chainId": 11155111,
+  "createdAt": "2026-04-15T00:00:00Z",
   "meta": {
-    "name": "GlobalVult Treasury Multisig",
-    "description": "3-of-5 Gnosis Safe – primary treasury and upgrade authority",
-    "txServiceUrl": "https://safe-transaction-mainnet.safe.global",
-    "checksum": ""
+    "name": "Kind Sepolia Safe",
+    "description": "3-of-5 Gnosis Safe for treasury & upgrade authority on Sepolia",
+    "txServiceUrl": "https://safe-transaction-sepolia.safe.global",
+    "safeVersion": "1.4.1",
+    "safeUiUrl": "https://app.safe.global/sep:0xA5563C334c5734e9076236Ae3b5727C95Abb4Eac",
+    "etherscan": "https://sepolia.etherscan.io/address/0xA5563C334c5734e9076236Ae3b5727C95Abb4Eac"
   },
-  "safeAddress": "0xAbCd1234567890AbCd1234567890AbCd12345678",
+  "safeAddress": "0xA5563C334c5734e9076236Ae3b5727C95Abb4Eac",
   "threshold": 3,
   "owners": [
     {
-      "name": "Core Signer 1 – CTO",
-      "address": "0x1111111111111111111111111111111111111111",
-      "keyType": "hardware",
-      "device": "Ledger Nano X"
+      "name": "Signer 1",
+      "address": "0xBAD6004Dc61515e8e46c9F888C3e5D121091409D",
+      "keyType": "eoa"
     },
     {
-      "name": "Core Signer 2 – CFO",
-      "address": "0x2222222222222222222222222222222222222222",
-      "keyType": "hardware",
-      "device": "Trezor Model T"
+      "name": "Signer 2",
+      "address": "0xB6e6FD882310e7e249416F630FC68124BdA6Cb56",
+      "keyType": "eoa"
     },
     {
-      "name": "Core Signer 3 – Security Lead",
-      "address": "0x3333333333333333333333333333333333333333",
-      "keyType": "hardware",
-      "device": "Ledger Nano X"
+      "name": "Signer 3",
+      "address": "0x479eb9b8430f24FBb8205c57F7f17d4654b4107C",
+      "keyType": "eoa"
     },
     {
-      "name": "Backup Signer 4 – Legal",
-      "address": "0x4444444444444444444444444444444444444444",
-      "keyType": "hardware",
-      "device": "GridPlus Lattice1"
+      "name": "Signer 4",
+      "address": "0x1087AD5f8dE5C9fA102D03f61BC454dB87E3e035",
+      "keyType": "eoa"
     },
     {
-      "name": "Backup Signer 5 – Operations",
-      "address": "0x5555555555555555555555555555555555555555",
-      "keyType": "hardware",
-      "device": "Trezor Model One"
+      "name": "Signer 5",
+      "address": "0x1D724584b0840e96185a1bba7bb78ee8d16C5FE9",
+      "keyType": "eoa"
     }
   ],
   "modules": [],
@@ -47,18 +44,7 @@
   "fallbackHandler": "0xf48f2B2d2a534e402487b3ee7C18c33Aec0Fe5e4",
   "settings": {
     "nonce": 0,
-    "signingPolicy": "all-hardware-wallets",
-    "timelockHours": 48,
-    "allowedTokens": [
-      "ETH",
-      "USDC",
-      "USDT",
-      "WBTC"
-    ],
-    "dailyTransferLimitUSD": 500000,
     "requireEIP712": true
   },
-  "deploymentTx": "0xDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEFDEADBEEF",
-  "implementationAddress": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
-  "proxyFactoryAddress":   "0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2"
+  "note": "Run 'pnpm deploy:multisig' to populate safeAddress and createdAt automatically."
 }

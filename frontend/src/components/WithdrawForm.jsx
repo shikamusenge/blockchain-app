@@ -10,13 +10,14 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
   const [amount,     setAmount]     = useState('')
   const [sigHex,     setSigHex]     = useState('')
   const [minutes,    setMinutes]    = useState(30)
+  const [signedDeadline, setSignedDeadline] = useState(null)   // locked at sign time
   const [busy,       setBusy]       = useState(false)
   const [tx,         setTx]         = useState(null)
   const [err,        setErr]        = useState(null)
   const [genBusy,    setGenBusy]    = useState(false)
 
   function reset() {
-    setRecipient(''); setAmount(''); setSigHex(''); setTx(null); setErr(null)
+    setRecipient(''); setAmount(''); setSigHex(''); setTx(null); setErr(null); setSignedDeadline(null)
   }
 
   async function handleGenerateSig() {
@@ -28,10 +29,10 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
     setGenBusy(true)
     try {
       const deadline = deadlineInMinutes(Number(minutes))
+      setSignedDeadline(deadline)                    // lock deadline for submission
       const nonce    = stats?.nonce ?? 0n
-      const amtWei   = ethers.parseEther(amount)
 
-      const sig = await signWithdrawal(signer, CONTRACT_ADDRESS, recipient, amtWei, nonce, deadline)
+      const sig = await signWithdrawal(signer, CONTRACT_ADDRESS, recipient, amount, nonce, deadline)
       setSigHex(sig)
     } catch (e) {
       setErr(e?.shortMessage ?? e.message)
@@ -51,7 +52,8 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
 
     setBusy(true)
     try {
-      const deadline = deadlineInMinutes(Number(minutes))
+      // Use the exact deadline locked at sign time; recomputing it would change the struct hash
+      const deadline = signedDeadline ?? deadlineInMinutes(Number(minutes))
       const receipt  = await withdraw(signer, recipient, amount, deadline, sigHex)
       setTx(receipt.hash)
       reset()
@@ -65,7 +67,9 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
     }
   }
 
-  const effectiveDeadline = formatDeadline(deadlineInMinutes(Number(minutes)))
+  const effectiveDeadline = signedDeadline
+    ? formatDeadline(signedDeadline)
+    : formatDeadline(deadlineInMinutes(Number(minutes)))
 
   return (
     <div className="card">
@@ -95,7 +99,7 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
             type="text"
             placeholder="0x..."
             value={recipient}
-            onChange={e => setRecipient(e.target.value)}
+            onChange={e => { setRecipient(e.target.value); setSigHex(''); setSignedDeadline(null) }}
             disabled={!account || busy}
           />
         </div>
@@ -109,7 +113,7 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
             min="0.0001"
             placeholder="0.0"
             value={amount}
-            onChange={e => setAmount(e.target.value)}
+            onChange={e => { setAmount(e.target.value); setSigHex(''); setSignedDeadline(null) }}
             disabled={!account || busy}
           />
         </div>
@@ -122,10 +126,14 @@ export default function WithdrawForm({ signer, account, stats, onSuccess, onErro
             min="1"
             max="1440"
             value={minutes}
-            onChange={e => setMinutes(e.target.value)}
+            onChange={e => { setMinutes(e.target.value); setSigHex(''); setSignedDeadline(null) }}
             disabled={!account || busy}
           />
-          <div className="form-hint">Expires at: {effectiveDeadline}</div>
+          <div className="form-hint">
+            {signedDeadline
+              ? <span style={{ color: 'var(--green)' }}>🔒 Locked at: {effectiveDeadline}</span>
+              : <>Expires at: {effectiveDeadline}</>}
+          </div>
         </div>
 
         {canSelfSign ? (
