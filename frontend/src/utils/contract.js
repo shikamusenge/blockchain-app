@@ -8,6 +8,27 @@ export const OPERATOR_ROLE  = ethers.keccak256(ethers.toUtf8Bytes('OPERATOR_ROLE
 export const GUARDIAN_ROLE  = ethers.keccak256(ethers.toUtf8Bytes('GUARDIAN_ROLE'))
 export const DEFAULT_ADMIN_ROLE = ethers.ZeroHash
 
+// Must match keccak256(abi.encodePacked(...)) in HardenedContract.sol
+export const TERMS_HASH = ethers.keccak256(
+  ethers.toUtf8Bytes(
+    'GlobalVult Terms and Conditions v1.0 | https://globalvult.io/terms/v1.0 | 2026-04-15'
+  )
+)
+
+/** Check if an address has accepted the on-chain terms. */
+export async function checkTermsAccepted(account) {
+  const provider = await getProvider()
+  const contract = getContract(provider)
+  return contract.hasTermsAccepted(account)
+}
+
+/** Submit the on-chain acceptTerms() tx. Returns receipt. */
+export async function acceptTerms(signer) {
+  const contract = getContract(signer)
+  const tx = await contract.acceptTerms(TERMS_HASH)
+  return tx.wait()
+}
+
 /** Return a BrowserProvider backed by MetaMask. */
 export async function getProvider() {
   if (!window.ethereum) throw new Error('MetaMask (or compatible wallet) not detected. Please install it.')
